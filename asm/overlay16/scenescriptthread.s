@@ -192,7 +192,7 @@
 .public _ZN10C3DSprFile11tryFinalizeEi
 .public FUN_020385dc
 .public FUN_0205fa18
-.public FUN_ov16_020fa71c
+.public _ZN6CModel9getResTexEv
 .public NNS_G3dGetResDataByName
 .public _ZN12C3DPlaneCtrl18FUN_ov16__02111414Ei
 .public _ZN12C3DPlaneCtrl18FUN_ov16__021113ccEi
@@ -10451,7 +10451,7 @@ _02106AD0:
 	mov r1, r0
 	ldr r0, [r2, #0x0] ; =_02099EE8
 	bl FUN_0205fa18
-	bl FUN_ov16_020fa71c
+	bl _ZN6CModel9getResTexEv
 	movs r7, r0
 	moveq r10, #0x0
 	beq _02106B24

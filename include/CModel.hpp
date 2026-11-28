@@ -15,7 +15,7 @@ typedef struct {
 class CModel
 {
 public:
-    /* ov16 0x020fa3dc */ virtual bool copy(CModel *);
+    /* ov16 0x020fa3dc */ virtual bool copy(CModel *); // operator= would be much interesting
 
     /* ov16 0x020f9cdc */ void reset(void);
     void FUN_ov16_020f9d80(void);
@@ -29,6 +29,8 @@ public:
     /* ov16 0x020fa4a0 */ void setScale(VecFx32 *scale);
     /* ov16 0x020fa538 */ VecFx32 getTranslation(void);
     /* ov16 0x020fa54c */ VecFx32 getRotation(void);
+    /* ov16 0x020fa638 */ NNSG3dResMdl *getResMdl(void);
+    /* ov16 0x020fa71c */ NNSG3dResTex *getResTex(void);
     /* ov16 0x020fa7f0 */ bool setMotionRes(SNsbResource *res, int idx);
     bool FUN_ov16_020fa838(int param1, int param2);
     bool FUN_ov16_020fa8a0(int param1);

@@ -62,7 +62,7 @@ FUN_020524f4: ; 0x020524F4
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0x70
-	bl FUN_ov16_020fa638
+	bl _ZN6CModel9getResMdlEv
 	movs r4, r0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r1, _0205253C ; =0x02090630
@@ -151,8 +151,8 @@ _ZN14C3DMagicCameraC1Ev: ; 0x02052618
 	mov r4, r0
 	ldr r0, _02052728 ; =0x02118854
 	mov r6, #5
-	ldr r5, _0205272C ; =FUN_02052760
-	ldr r3, _02052730 ; =FUN_02052740
+	ldr r5, _0205272C ; =_ZN7CMotionD1Ev
+	ldr r3, _02052730 ; =_ZN7CMotionC1Ev
 	mov r1, r6
 	str r2, [r4]
 	str r0, [r4, #0x70]
@@ -214,36 +214,36 @@ _ZN14C3DMagicCameraC1Ev: ; 0x02052618
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _02052724: .word unk_02090608
 _02052728: .word _ZTV6CModel+0x8
-_0205272C: .word FUN_02052760
-_02052730: .word FUN_02052740
+_0205272C: .word _ZN7CMotionD1Ev
+_02052730: .word _ZN7CMotionC1Ev
 _02052734: .word FUN_020527ac
 _02052738: .word FUN_02052780
 _0205273C: .word ov16_02118880
 	arm_func_end _ZN14C3DMagicCameraC1Ev
 
-	arm_func_start FUN_02052740
-FUN_02052740: ; 0x02052740
+	arm_func_start _ZN7CMotionC1Ev
+_ZN7CMotionC1Ev: ; 0x02052740
 	stmfd sp!, {r4, lr}
 	ldr r1, _0205275C ; =0x02090628
 	mov r4, r0
 	str r1, [r4]
-	bl FUN_ov16_020fc538
+	bl _ZN7CMotion5clearEv
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _0205275C: .word _ZTV7CMotion+0x8
-	arm_func_end FUN_02052740
+	arm_func_end _ZN7CMotionC1Ev
 
-	arm_func_start FUN_02052760
-FUN_02052760: ; 0x02052760
+	arm_func_start _ZN7CMotionD1Ev
+_ZN7CMotionD1Ev: ; 0x02052760
 	stmfd sp!, {r4, lr}
 	ldr r1, _0205277C ; =0x02090628
 	mov r4, r0
 	str r1, [r4]
-	bl FUN_ov16_020fc550
+	bl _ZN7CMotion7destroyEv
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _0205277C: .word _ZTV7CMotion+0x8
-	arm_func_end FUN_02052760
+	arm_func_end _ZN7CMotionD1Ev
 
 	arm_func_start FUN_02052780
 FUN_02052780: ; 0x02052780
@@ -286,7 +286,7 @@ FUN_020527d4: ; 0x020527D4
 	add r0, r5, #0xb0
 	mov r2, #0x30
 	bl __cxa_vec_cleanup
-	ldr r3, _0205281C ; =FUN_02052760
+	ldr r3, _0205281C ; =_ZN7CMotionD1Ev
 	mov r1, r4
 	add r0, r5, #0x4c
 	mov r2, #0x14
@@ -294,7 +294,7 @@ FUN_020527d4: ; 0x020527D4
 	mov r0, r5
 	ldmfd sp!, {r3, r4, r5, pc}
 _02052818: .word FUN_020527ac
-_0205281C: .word FUN_02052760
+_0205281C: .word _ZN7CMotionD1Ev
 	arm_func_end FUN_020527d4
 
 	arm_func_start FUN_02052820
@@ -323,14 +323,14 @@ FUN_02052820: ; 0x02052820
 	mov r1, r4
 	add r0, r5, #0xbc
 	mov r2, #0x14
-	ldr r3, _0205289C ; =FUN_02052760
+	ldr r3, _0205289C ; =_ZN7CMotionD1Ev
 	bl __cxa_vec_cleanup
 	mov r0, r5
 	ldmfd sp!, {r3, r4, r5, pc}
 _02052890: .word unk_02090608
 _02052894: .word ov16_02118880
 _02052898: .word FUN_020527ac
-_0205289C: .word FUN_02052760
+_0205289C: .word _ZN7CMotionD1Ev
 	arm_func_end FUN_02052820
 
 	arm_func_start FUN_020528a0
@@ -359,7 +359,7 @@ FUN_020528a0: ; 0x020528A0
 	mov r1, r4
 	add r0, r5, #0xbc
 	mov r2, #0x14
-	ldr r3, _02052924 ; =FUN_02052760
+	ldr r3, _02052924 ; =_ZN7CMotionD1Ev
 	bl __cxa_vec_cleanup
 	mov r0, r5
 	bl _ZdlPv
@@ -368,7 +368,7 @@ FUN_020528a0: ; 0x020528A0
 _02052918: .word unk_02090608
 _0205291C: .word ov16_02118880
 _02052920: .word FUN_020527ac
-_02052924: .word FUN_02052760
+_02052924: .word _ZN7CMotionD1Ev
 	arm_func_end FUN_020528a0
 
 	arm_func_start FUN_02052928
@@ -983,19 +983,19 @@ FUN_02053134: ; 0x02053134
 _02053160: .word _ZTV8CTexture+0x8
 	arm_func_end FUN_02053134
 
-	arm_func_start FUN_02053164
-FUN_02053164: ; 0x02053164
+	arm_func_start _ZN7CMotionD0Ev
+_ZN7CMotionD0Ev: ; 0x02053164
 	stmfd sp!, {r4, lr}
 	ldr r1, _02053188 ; =0x02090628
 	mov r4, r0
 	str r1, [r4]
-	bl FUN_ov16_020fc550
+	bl _ZN7CMotion7destroyEv
 	mov r0, r4
 	bl _ZdlPv
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _02053188: .word _ZTV7CMotion+0x8
-	arm_func_end FUN_02053164
+	arm_func_end _ZN7CMotionD0Ev
 
 	.data
 	.global unk_020905E8
@@ -1015,8 +1015,8 @@ _ZTV8CTexture:
 	.global _ZTV7CMotion
 _ZTV7CMotion:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.word FUN_02052760
-	.word FUN_02053164
+	.word _ZN7CMotionD1Ev
+	.word _ZN7CMotionD0Ev
 	.global unk_02090630
 unk_02090630:
 	.asciz "eye"

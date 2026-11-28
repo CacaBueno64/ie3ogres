@@ -1,6 +1,6 @@
 .public FUN_ov16_020fc4bc
 .public FUN_ov16_020fc4f0
-.public FUN_ov16_020fa638
+.public _ZN6CModel9getResMdlEv
 .public FUN_02053c20
 .public unk_02090630
 .public unk_02090634
@@ -18,9 +18,9 @@
 .public MI_CpuFill8
 .public unk_02090608
 .public _ZTV6CModel
-.public FUN_ov16_020fc538
+.public _ZN7CMotion5clearEv
 .public _ZTV7CMotion
-.public FUN_ov16_020fc550
+.public _ZN7CMotion7destroyEv
 .public FUN_ov16_02110b80
 .public _ZTV8CTexture
 .public FUN_ov16_02110bb0

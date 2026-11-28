@@ -16,8 +16,8 @@
 .public FUN_020527d4
 .public FUN_020527ac
 .public FUN_02052780
-.public FUN_02052760
-.public FUN_02052740
+.public _ZN7CMotionD1Ev
+.public _ZN7CMotionC1Ev
 .public FUN_ov16_021110fc
 .public _ZTV6CModel
 .public _ZN16CSceneScriptDataD1Ev

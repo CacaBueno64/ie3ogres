@@ -30,6 +30,7 @@ ie3ogre_cpp += files(
     'overlay.cpp',
     'CBgAnimeManager.cpp',
     'CBgMenuRadioButton.cpp',
+    'CMotion.cpp',
     'CNsbResourceMan.cpp',
     'script/CSceneScriptThread.cpp',
     'C3DPlaneCtrl.cpp',

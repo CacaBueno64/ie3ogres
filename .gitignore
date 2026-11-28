@@ -118,7 +118,7 @@ __pycache__
 /lib/TwlSystem/include
 /lib/TwlWifi/include
 /lib/TwlDWC_dl/include
-/lib/DSE/include
+/lib/DSE/
 
 # permuter
 permuter/**

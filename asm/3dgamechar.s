@@ -280,8 +280,8 @@ FUN_0205a324: ; 0x0205A324
 	mov r2, #0x30
 	str r5, [sp]
 	bl __cxa_vec_ctor
-	ldr r5, _0205A3E4 ; =FUN_02052760
-	ldr r3, _0205A3E8 ; =FUN_02052740
+	ldr r5, _0205A3E4 ; =_ZN7CMotionD1Ev
+	ldr r3, _0205A3E8 ; =_ZN7CMotionC1Ev
 	add r0, r4, #0x720
 	mov r1, #2
 	mov r2, #0x14
@@ -312,8 +312,8 @@ _0205A3D4: .word FUN_020527d4
 _0205A3D8: .word FUN_0205a3f0
 _0205A3DC: .word FUN_020527ac
 _0205A3E0: .word FUN_02052780
-_0205A3E4: .word FUN_02052760
-_0205A3E8: .word FUN_02052740
+_0205A3E4: .word _ZN7CMotionD1Ev
+_0205A3E8: .word _ZN7CMotionC1Ev
 _0205A3EC: .word ov16_02118880
 	arm_func_end FUN_0205a324
 
@@ -323,9 +323,9 @@ FUN_0205a3f0: ; 0x0205A3F0
 	ldr r1, _0205A44C ; =0x02118854
 	mov r5, r0
 	mov r4, #5
-	ldr r12, _0205A450 ; =FUN_02052760
+	ldr r12, _0205A450 ; =_ZN7CMotionD1Ev
 	str r1, [r5]
-	ldr r3, _0205A454 ; =FUN_02052740
+	ldr r3, _0205A454 ; =_ZN7CMotionC1Ev
 	mov r1, r4
 	add r0, r5, #0x4c
 	mov r2, #0x14
@@ -343,8 +343,8 @@ FUN_0205a3f0: ; 0x0205A3F0
 	mov r0, r5
 	ldmfd sp!, {r3, r4, r5, pc}
 _0205A44C: .word _ZTV6CModel+0x8
-_0205A450: .word FUN_02052760
-_0205A454: .word FUN_02052740
+_0205A450: .word _ZN7CMotionD1Ev
+_0205A454: .word _ZN7CMotionC1Ev
 _0205A458: .word FUN_020527ac
 _0205A45C: .word FUN_02052780
 	arm_func_end FUN_0205a3f0
@@ -374,7 +374,7 @@ FUN_0205a460: ; 0x0205A460
 	add r0, r6, #0x720
 	mov r1, #2
 	mov r2, #0x14
-	ldr r3, _0205A4F8 ; =FUN_02052760
+	ldr r3, _0205A4F8 ; =_ZN7CMotionD1Ev
 	bl __cxa_vec_cleanup
 	add r0, r6, #0x6f0
 	mov r1, #1
@@ -389,7 +389,7 @@ FUN_0205a460: ; 0x0205A460
 	mov r0, r6
 	ldmfd sp!, {r4, r5, r6, pc}
 _0205A4F4: .word ov16_02118880
-_0205A4F8: .word FUN_02052760
+_0205A4F8: .word _ZN7CMotionD1Ev
 _0205A4FC: .word FUN_020527ac
 _0205A500: .word FUN_020527d4
 	arm_func_end FUN_0205a460

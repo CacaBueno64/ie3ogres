@@ -42,7 +42,6 @@ ie3ogre_asm += files(
     'overlay16/cmodel.s',
     'overlay16/cmodelcfg.s',
     'overlay16/compositemodel.s',
-    'overlay16/cmotion.s',
     'overlay16/cquitmenumanager.s',
     'overlay16/ov16_020efa04.s',
     'overlay16/ov16_020f2cf8.s',

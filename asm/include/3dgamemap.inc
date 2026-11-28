@@ -30,7 +30,7 @@
 .public FUN_ov16_020fa838
 .public FUN_ov16_020fa8a0
 .public FUN_ov16_020fa8b8
-.public FUN_ov16_020fc788
+.public _ZN7CMotion13getFrameCountEv
 .public _ZN15CNsbResourceMan11tryFinalizeEP12SNsbResource
 .public FUN_ov16_020fa8fc
 .public _ZN15CNsbResourceMan15initPacResourceEP12SNsbResourceih

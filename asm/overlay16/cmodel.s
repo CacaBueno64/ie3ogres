@@ -15,7 +15,7 @@
 .public OS_GetTick
 .public G3X_GetBoxTestResult
 .public MIi_CpuClearFast
-.public FUN_ov16_020fc538
+.public _ZN7CMotion5clearEv
 .public FUN_ov16_02110b80
 .public FUN_ov16_02111164
 .public _ZN15CNsbResourceMan6aquireEP12SNsbResource
@@ -32,9 +32,9 @@
 .public gAllocator
 .public _ZN10CAllocator10deallocateEPv
 .public FUN_ov16_02110db4
-.public FUN_ov16_020fc5f8
+.public _ZN7CMotion7releaseEv
 .public _ZN15CNsbResourceMan7releaseEP12SNsbResource
-.public FUN_ov16_020fc748
+.public _ZN7CMotion8setFrameEl
 .public FUN_ov16_02110cc8
 .public FUN_ov16_02110bbc
 .public FUN_ov16_02110bfc
@@ -43,13 +43,13 @@
 .public NNS_G3dGetMdlSet
 .public NNS_G3dGetTex
 .public FUN_ov16_02110f20
-.public FUN_ov16_020fc55c
-.public FUN_ov16_020fc578
-.public FUN_ov16_020fc5bc
-.public FUN_ov16_020fc8d0
-.public FUN_ov16_020fc630
-.public FUN_ov16_020fc7b4
-.public FUN_ov16_020fc898
+.public _ZN7CMotion3setEPS_
+.public _ZN7CMotion3setEP12SNsbResource
+.public _ZN7CMotion3setEPvm
+.public _ZN7CMotion11tryFinaliseEv
+.public _ZN7CMotion4loadEP6CModelm
+.public _ZN7CMotion6attachEP13NNSG3dResTex_
+.public _ZN7CMotion6detachEv
 .public _ZN15CNsbResourceMan11tryFinalizeEP12SNsbResource
 .public FUN_ov16_02110f00
 .public _ZN15CNsbResourceMan5closeEP12SNsbResource
@@ -304,11 +304,11 @@ _020F9784: .word NNS_G3dGlb_cameraMtx
 FUN_ov16_020f9788: ; 0x020F9788
 	stmfd sp!, {r4, lr}
 	mov r4, r0
-	bl FUN_ov16_020fa638
+	bl _ZN6CModel9getResMdlEv
 	ldrh r1, [r4, #0xe]
 	bl NNS_G3dMdlSetMdlDiffAll
 	mov r0, r4
-	bl FUN_ov16_020fa638
+	bl _ZN6CModel9getResMdlEv
 	ldrb r1, [r4, #0x4b]
 	bl NNS_G3dMdlSetMdlAlphaAll
 	ldrb r0, [r4, #0x43]
@@ -704,7 +704,7 @@ FUN_ov16_020f9cdc: ; 0x020F9CDC
 	mov r7, #0x30
 _020F9D54:
 	mla r0, r4, r6, r9
-	bl FUN_ov16_020fc538
+	bl _ZN7CMotion5clearEv
 	mla r0, r4, r7, r8
 	bl FUN_ov16_02110b80
 	add r4, r4, #1
@@ -897,7 +897,7 @@ _020F9FC8:
 	bl FUN_ov16_020fa0e8
 	mov r0, r6
 	strb r4, [r6, #0xc]
-	bl FUN_ov16_020fa638
+	bl _ZN6CModel9getResMdlEv
 	movs r4, r0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -1031,7 +1031,7 @@ _020FA188:
 	b _020FA1AC
 _020FA1A0:
 	mla r0, r7, r5, r6
-	bl FUN_ov16_020fc5f8
+	bl _ZN7CMotion7releaseEv
 	add r7, r7, #1
 _020FA1AC:
 	cmp r7, #5
@@ -1180,7 +1180,7 @@ FUN_ov16_020fa340: ; 0x020FA340
 _020FA36C:
 	mla r0, r7, r5, r6
 	mov r1, r8
-	bl FUN_ov16_020fc748
+	bl _ZN7CMotion8setFrameEl
 	add r7, r7, #1
 	cmp r7, #5
 	blt _020FA36C
@@ -1189,7 +1189,7 @@ _020FA388:
 	add r3, r4, #0x4c
 	mov r0, #0x14
 	mla r0, r2, r0, r3
-	bl FUN_ov16_020fc748
+	bl _ZN7CMotion8setFrameEl
 _020FA398:
 	ldrh r0, [r4, #0x40]
 	tst r0, #1
@@ -1427,8 +1427,8 @@ _020FA630:
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020fa610
 
-	arm_func_start FUN_ov16_020fa638
-FUN_ov16_020fa638: ; 0x020FA638
+	arm_func_start _ZN6CModel9getResMdlEv
+_ZN6CModel9getResMdlEv: ; 0x020FA638
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #4]
@@ -1466,7 +1466,7 @@ _020FA6A8:
 _020FA6B8:
 	mov r0, #0
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov16_020fa638
+	arm_func_end _ZN6CModel9getResMdlEv
 
 	arm_func_start FUN_ov16_020fa6c0
 FUN_ov16_020fa6c0: ; 0x020FA6C0
@@ -1503,8 +1503,8 @@ FUN_ov16_020fa6f4: ; 0x020FA6F4
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov16_020fa6f4
 
-	arm_func_start FUN_ov16_020fa71c
-FUN_ov16_020fa71c: ; 0x020FA71C
+	arm_func_start _ZN6CModel9getResTexEv
+_ZN6CModel9getResTexEv: ; 0x020FA71C
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r0
 	bl FUN_ov16_020fa6f4
@@ -1523,7 +1523,7 @@ _020FA73C:
 	blt _020FA73C
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_ov16_020fa71c
+	arm_func_end _ZN6CModel9getResTexEv
 
 	arm_func_start FUN_ov16_020fa760
 FUN_ov16_020fa760: ; 0x020FA760
@@ -1545,7 +1545,7 @@ FUN_ov16_020fa760: ; 0x020FA760
 	mov r0, r1
 	str r1, [r6, #0x10]
 	strb r4, [r6, #0xd]
-	bl FUN_ov16_020fa638
+	bl _ZN6CModel9getResMdlEv
 	mov r1, r5
 	bl FUN_02053c20
 	cmp r0, #0
@@ -1562,7 +1562,7 @@ FUN_ov16_020fa7cc: ; 0x020FA7CC
 	add r3, r0, #0x4c
 	mov r0, #0x14
 	mla r0, r2, r0, r3
-	bl FUN_ov16_020fc55c
+	bl _ZN7CMotion3setEPS_
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -1575,7 +1575,7 @@ FUN_ov16_020fa7f0: ; 0x020FA7F0
 	add r3, r0, #0x4c
 	mov r0, #0x14
 	mla r0, r2, r0, r3
-	bl FUN_ov16_020fc578
+	bl _ZN7CMotion3setEP12SNsbResource
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -1588,7 +1588,7 @@ FUN_ov16_020fa814: ; 0x020FA814
 	add r12, r0, #0x4c
 	mov r0, #0x14
 	mla r0, r3, r0, r12
-	bl FUN_ov16_020fc5bc
+	bl _ZN7CMotion3setEPvm
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -1605,18 +1605,18 @@ FUN_ov16_020fa838: ; 0x020FA838
 	add r5, r8, #0x4c
 	add r0, r5, r4
 	mov r6, r2
-	bl FUN_ov16_020fc8d0
+	bl _ZN7CMotion11tryFinaliseEv
 	cmp r0, #0
 	movne r0, #0
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 	mov r1, r8
 	mov r2, r6
 	add r0, r5, r4
-	bl FUN_ov16_020fc630
+	bl _ZN7CMotion4loadEP6CModelm
 	cmp r0, #0
 	bne _020FA890
 	add r0, r5, r4
-	bl FUN_ov16_020fc5f8
+	bl _ZN7CMotion7releaseEv
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020FA890:
@@ -1631,9 +1631,9 @@ FUN_ov16_020fa8a0: ; 0x020FA8A0
 	add r2, r0, #0x4c
 	mov r0, #0x14
 	mla r0, r1, r0, r2
-	ldr r12, _020FA8B4 ; =FUN_ov16_020fc5f8
+	ldr r12, _020FA8B4 ; =_ZN7CMotion7releaseEv
 	bx r12
-_020FA8B4: .word FUN_ov16_020fc5f8
+_020FA8B4: .word _ZN7CMotion7releaseEv
 	arm_func_end FUN_ov16_020fa8a0
 
 	arm_func_start FUN_ov16_020fa8b8
@@ -1644,7 +1644,7 @@ FUN_ov16_020fa8b8: ; 0x020FA8B8
 	mla r0, r1, r0, r2
 	mov r4, #0
 	mov r1, r4
-	bl FUN_ov16_020fc7b4
+	bl _ZN7CMotion6attachEP13NNSG3dResTex_
 	cmp r0, #0
 	movne r4, #1
 	mov r0, r4
@@ -1656,9 +1656,9 @@ FUN_ov16_020fa8e4: ; 0x020FA8E4
 	add r2, r0, #0x4c
 	mov r0, #0x14
 	mla r0, r1, r0, r2
-	ldr r12, _020FA8F8 ; =FUN_ov16_020fc898
+	ldr r12, _020FA8F8 ; =_ZN7CMotion6detachEv
 	bx r12
-_020FA8F8: .word FUN_ov16_020fc898
+_020FA8F8: .word _ZN7CMotion6detachEv
 	arm_func_end FUN_ov16_020fa8e4
 
 	arm_func_start FUN_ov16_020fa8fc
@@ -1669,7 +1669,7 @@ FUN_ov16_020fa8fc: ; 0x020FA8FC
 	mov r4, #0x14
 _020FA90C:
 	mla r0, r6, r4, r5
-	bl FUN_ov16_020fc5f8
+	bl _ZN7CMotion7releaseEv
 	add r6, r6, #1
 	cmp r6, #5
 	blt _020FA90C
@@ -1726,7 +1726,7 @@ _020FA98C:
 	cmp r0, #0
 	bne _020FA9BC
 	add r0, r8, r1
-	bl FUN_ov16_020fc8d0
+	bl _ZN7CMotion11tryFinaliseEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020FA9BC:
@@ -1858,7 +1858,7 @@ FUN_ov16_020fab0c: ; 0x020FAB0C
 	mov r5, r1
 	mov r6, r0
 	mov r4, r2
-	bl FUN_ov16_020fa638
+	bl _ZN6CModel9getResMdlEv
 	mov r1, r5
 	bl FUN_02053c20
 	mov r1, r0
@@ -1939,7 +1939,7 @@ _020FABF0: .word FUN_ov16_02111248
 	arm_func_start FUN_ov16_020fabf4
 FUN_ov16_020fabf4: ; 0x020FABF4
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020fa638
+	bl _ZN6CModel9getResMdlEv
 	cmp r0, #0
 	addne r0, r0, #0x14
 	moveq r0, #0
@@ -1955,7 +1955,7 @@ FUN_ov16_020fac0c: ; 0x020FAC0C
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r10
-	bl FUN_ov16_020fa638
+	bl _ZN6CModel9getResMdlEv
 	str r0, [sp]
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -2033,7 +2033,7 @@ FUN_ov16_020fad24: ; 0x020FAD24
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r7
-	bl FUN_ov16_020fa638
+	bl _ZN6CModel9getResMdlEv
 	movs r4, r0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldrb r1, [r7, #0x42]

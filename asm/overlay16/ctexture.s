@@ -6,7 +6,7 @@
 .public _ZN10C3DVramMan10restoreResEP13SVRAMResource
 .public FUN_02053cb0
 .public FUN_02053ccc
-.public FUN_ov16_020fa638
+.public _ZN6CModel9getResMdlEv
 .public _ZN15CNsbResourceMan10getFromDirEiPKchi
 .public _ZN15CNsbResourceMan13getFromPathExEPKchimmbh
 .public _ZN15CNsbResourceMan16getFromContainerEPKcS1_himmh
@@ -265,11 +265,11 @@ FUN_ov16_02110df0: ; 0x02110DF0
 	str r0, [r5, #0x10]
 _02110E68:
 	mov r0, r4
-	bl FUN_ov16_020fa638
+	bl _ZN6CModel9getResMdlEv
 	mov r1, r7
 	bl NNS_G3dBindMdlTex
 	mov r0, r4
-	bl FUN_ov16_020fa638
+	bl _ZN6CModel9getResMdlEv
 	mov r1, r7
 	bl NNS_G3dBindMdlPltt
 	ldr r0, [r5, #0x10]
@@ -299,10 +299,10 @@ FUN_ov16_02110eb4: ; 0x02110EB4
 	ldrne r1, [r1, #4]
 	cmp r1, #0
 	ldmeqfd sp!, {r4, pc}
-	bl FUN_ov16_020fa638
+	bl _ZN6CModel9getResMdlEv
 	bl NNS_G3dReleaseMdlTex
 	ldr r0, [r4, #8]
-	bl FUN_ov16_020fa638
+	bl _ZN6CModel9getResMdlEv
 	bl NNS_G3dReleaseMdlPltt
 _02110EF4:
 	mov r0, #0

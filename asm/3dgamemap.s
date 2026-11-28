@@ -390,7 +390,7 @@ _0205CE94:
 	beq _0205CEC8
 	add r1, r7, r6, lsl #3
 	str r5, [r1, #0x64]
-	bl FUN_ov16_020fc788
+	bl _ZN7CMotion13getFrameCountEv
 	add r1, r7, r6, lsl #3
 	str r0, [r1, #0x68]
 _0205CEC8:
