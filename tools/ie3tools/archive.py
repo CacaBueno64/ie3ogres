@@ -99,7 +99,7 @@ class PackBinary:
 
                 self.entries[filename] = (path / filename).read_bytes()
         else:
-            for filepath in sorted(path.rglob(f"*{self.config["extension"]}")):
+            for filepath in sorted(path.rglob(f"*{self.config['extension']}")):
                 filename = filepath.name
 
                 self.entries[filename] = filepath.read_bytes()
@@ -304,7 +304,7 @@ class PackBinary:
             elif self.config["func"] == "hash_map_name":
                 return self.hash_map_name(filename)
             else:
-                raise ValueError(f"archive: {self.name} unknown hashing function {self.config["func"]}")
+                raise ValueError(f"archive: {self.name} unknown hashing function {self.config['func']}")
         
         return int(filename[len(self.name) : filename.find(".")])
 
