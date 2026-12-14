@@ -1,14 +1,17 @@
 // clang-format off
-#include "CAlphaFilterScreen.hpp"
+#include "CMainMenuScreenBinder.hpp"
 
-#include <nitro/types.h>            // for FALSE, TRUE, s16, s32
+#include <nitro/pad/common/pad.h>   // for PAD_BUTTON_Y
+#include <nitro/types.h>            // for BOOL, FALSE, TRUE, u32
 
-#include "CSprButtonCtrl.hpp"       // for gSprButtonCtrl
+#include "CSprButtonCtrl.hpp"       // for CSprButtonCtrl, gSprButtonCtrl
 #include "audioplayer.hpp"          // for AudioPlayer, gAudioPlayer
+#include "unk_02099F44.hpp"         // for UnkClass_02099F44, unk_02099F44
 // clang-format on
 
-/* 0x0211E7E4 */
-void CAlphaFilterScreen::initFilterMode(void)
+extern "C" void FUN_ov16_0210efac(CSprButtonCtrl *btnMgr, int btnId);
+
+void CMainMenuScreenBinder::initFilterMode(void)
 {
     this->unkB6 = 0;
     this->subLetterMode = 0;
@@ -16,7 +19,7 @@ void CAlphaFilterScreen::initFilterMode(void)
     switch (this->filterMode) {
     case 0: {
         // ov52_02123DAC
-        s32 rowStarts[10] = {1, 6, 11, 16, 21, 26, 31, 36, 39, 44};
+        int rowStarts[10] = {1, 6, 11, 16, 21, 26, 31, 36, 39, 44};
         this->curCategory = rowStarts[this->getManager()->alphaRowWidget.getSelectedIndex()];
         this->getManager()->resetList();
         this->curCategory = this->buildAlphaList(this->curCategory);
@@ -33,7 +36,7 @@ void CAlphaFilterScreen::initFilterMode(void)
         break;
     case 2: {
         SMode2Group *group = &this->getManager()->mode2Groups[this->getManager()->mode2Widget.getSelectedGroup()];
-        s32 idx = this->getManager()->mode2Widget.getSelectedIndex();
+        int idx = this->getManager()->mode2Widget.getSelectedIndex();
         this->getManager()->setMode2Group(this->getManager()->mode2Widget.getSelectedGroup());
         this->buildMode2List(group->entries[idx].id);
         this->isAlphaMode = 0;
@@ -41,8 +44,8 @@ void CAlphaFilterScreen::initFilterMode(void)
         break;
     }
     case 3: {
-        s32 group = this->getManager()->mode3SubWidget.getSelectedIndex() - 1;
-        s32 idx = this->getManager()->mode3MainWidget.getSelectedIndex();
+        int group = this->getManager()->mode3SubWidget.getSelectedIndex() - 1;
+        int idx = this->getManager()->mode3MainWidget.getSelectedIndex();
         SMode3Entry *table = this->getManager()->getMode3Table(group);
         this->getManager()->setMode3Group(group);
         this->buildMode3List(table[idx].id);
@@ -55,21 +58,20 @@ void CAlphaFilterScreen::initFilterMode(void)
     }
 }
 
-/* 0x02120BE0 */
-s32 CAlphaFilterScreen::buildAlphaList(s32 category)
+int CMainMenuScreenBinder::buildAlphaList(int category)
 {
     BOOL forward = TRUE;
     if (this->isAlphaMode != 0) {
-        if ((this->stateFlags & 0x10) == 0 && (this->stateFlags & 0x20) != 0) {
+        if ((this->stateFlags & (1 << 4)) == 0 && (this->stateFlags & (1 << 5)) != 0) {
             forward = FALSE;
         }
     }
 
-    s32 matchedCategory = FUN_ov131_0213d864(unk_02099F44, category, &this->list, forward);
+    int matchedCategory = unk_02099F44->FUN_ov131_0213d864(category, &this->list, forward);
 
-    u32 count = this->list.count;
+    u32 count = this->list.size();
     this->pageCount = count / 10;
-    s32 rem;
+    int rem;
     if (count % 10 == 0) {
         rem = 0;
     } else {
@@ -78,9 +80,9 @@ s32 CAlphaFilterScreen::buildAlphaList(s32 category)
     this->pageCount += rem;
 
     if (this->isAlphaMode != 0) {
-        if ((this->stateFlags & 0x10) != 0) {
+        if ((this->stateFlags & (1 << 4)) != 0) {
             this->curPage = 0;
-        } else if ((this->stateFlags & 0x20) != 0) {
+        } else if ((this->stateFlags & (1 << 5)) != 0) {
             this->curPage = this->pageCount - 1;
         } else {
             this->curPage = 0;
@@ -89,18 +91,17 @@ s32 CAlphaFilterScreen::buildAlphaList(s32 category)
         this->curPage = 0;
     }
 
-    this->stateFlags &= ~0x10;
-    this->stateFlags &= ~0x20;
+    this->stateFlags &= ~(1 << 4);
+    this->stateFlags &= ~(1 << 5);
     return matchedCategory;
 }
 
-/* 0x02120F98 */
-s32 CAlphaFilterScreen::getNextRowCategory(void)
+int CMainMenuScreenBinder::getNextRowCategory(void)
 {
     // ov52_02123E4C
-    s32 rowStarts[10] = {1, 6, 11, 16, 21, 26, 31, 36, 39, 44};
+    int rowStarts[10] = {1, 6, 11, 16, 21, 26, 31, 36, 39, 44};
 
-    for (s32 i = 0; i < 10; i++) {
+    for (int i = 0; i < 10; i++) {
         if (this->curCategory < rowStarts[i]) {
             return rowStarts[i];
         }
@@ -108,20 +109,19 @@ s32 CAlphaFilterScreen::getNextRowCategory(void)
     return 1;
 }
 
-/* 0x02120FFC */
-s32 CAlphaFilterScreen::getPrevRowCategory(void)
+int CMainMenuScreenBinder::getPrevRowCategory(void)
 {
     // ov52_02123E74
-    s32 rowStarts[10] = {1, 6, 11, 16, 21, 26, 31, 36, 39, 44};
+    int rowStarts[10] = {1, 6, 11, 16, 21, 26, 31, 36, 39, 44};
 
-    for (s32 i = 0; i < 10; i++) {
+    for (int i = 0; i < 10; i++) {
         if (this->curCategory > rowStarts[9 - i] || this->curCategory == rowStarts[9 - i]) {
             this->curCategory = rowStarts[9 - i];
             break;
         }
     }
 
-    for (s32 i = 0; i < 10; i++) {
+    for (int i = 0; i < 10; i++) {
         if (this->curCategory > rowStarts[9 - i]) {
             return rowStarts[9 - i];
         }
@@ -129,52 +129,48 @@ s32 CAlphaFilterScreen::getPrevRowCategory(void)
     return 44;
 }
 
-/* 0x02121098 */
-s32 CAlphaFilterScreen::getNextCategory(void)
+int CMainMenuScreenBinder::getNextCategory(void)
 {
-    s32 next = this->curCategory + 1;
+    int next = this->curCategory + 1;
     if (next > 44) {
         next = 1;
     }
     return next;
 }
 
-/* 0x021210AC */
-s32 CAlphaFilterScreen::getPrevCategory(void)
+int CMainMenuScreenBinder::getPrevCategory(void)
 {
-    s32 prev = this->curCategory - 1;
+    int prev = this->curCategory - 1;
     if (prev < 1) {
         prev = 44;
     }
     return prev;
 }
 
-/* 0x0211ED00 (inside FUN_ov52_0211e9f4) */
-void CAlphaFilterScreen::setupSubLetterToggleButton(void)
+void CMainMenuScreenBinder::setupSubLetterToggleButton(void)
 {
     switch (this->filterMode) {
     case 0:
-        this->setButtonGraphic(0x4B, 0x22, 0xD0, 0, reinterpret_cast<void *>(0x0211EF6C), 0);
-        this->setButtonAlpha(0x4B, 31);
-        this->registerButton(1, 0x4B, 0x4B, 0, 0);
+        this->setButtonGraphic(75, 34, 208, 0, 410, 0);
+        this->setButtonAlpha(75, 31);
+        this->registerButton(1, 75, 75, 0, 0);
         break;
     case 1:
     case 2:
     case 3:
-        this->setButtonAlpha(0x4B, 0);
+        this->setButtonAlpha(75, 0);
         break;
     default:
         break;
     }
 }
 
-/* 0x0211F2F8..0x0211F36C (inside FUN_ov52_0211ef84) */
-void CAlphaFilterScreen::updateAlphaInput(s32 prevCategory)
+void CMainMenuScreenBinder::updateAlphaInput(int prevCategory)
 {
-    if ((this->inputFlags & 0x800) != 0) {
+    if ((this->inputFlags & PAD_BUTTON_Y) != 0) {
         this->stateFlags |= 4;
         this->subLetterMode = ~this->subLetterMode + 2; // toggles 0 <-> 1
-        FUN_ov16_0210efac(gSprButtonCtrl, 0x4B);
+        FUN_ov16_0210efac(gSprButtonCtrl, 75);
         gAudioPlayer.playEffect(AudioPlayer::SE_SELECT);
     }
 
@@ -188,26 +184,25 @@ void CAlphaFilterScreen::updateAlphaInput(s32 prevCategory)
     }
 }
 
-/* 0x0211F6BC..0x0211F7D8 (inside FUN_ov52_0211f5e4) */
-void CAlphaFilterScreen::handleAlphaButtonClick(s32 btnId)
+void CMainMenuScreenBinder::handleAlphaButtonClick(int btnId)
 {
     if (this->subLetterMode == 0) {
-        if (btnId >= 0x31 && btnId <= 0x3B) {
+        if (btnId >= 49 && btnId <= 59) {
             // ov52_02123DD4
-            s32 rowStarts[10] = {1, 6, 11, 16, 21, 26, 31, 36, 39, 44};
+            int rowStarts[10] = {1, 6, 11, 16, 21, 26, 31, 36, 39, 44};
             this->isAlphaMode = 1;
-            this->curCategory = rowStarts[btnId - 0x31];
+            this->curCategory = rowStarts[btnId - 49];
             this->curCategory = this->buildAlphaList(this->curCategory);
             gAudioPlayer.playEffect(AudioPlayer::SE_CURSOR);
             this->stateFlags |= 4;
         }
     } else {
-        if (btnId >= 0x31 && btnId <= 0x3B) {
+        if (btnId >= 49 && btnId <= 59) {
             // ov52_02123E9C
-            s32 rowBounds[11] = {1, 6, 11, 16, 21, 26, 31, 36, 39, 44, 46};
-            for (s32 i = 0; i < 11; i++) {
+            int rowBounds[11] = {1, 6, 11, 16, 21, 26, 31, 36, 39, 44, 46};
+            for (int i = 0; i < 11; i++) {
                 if (this->curCategory < rowBounds[i]) {
-                    this->curCategory = rowBounds[i - 1] + (btnId - 0x31);
+                    this->curCategory = rowBounds[i - 1] + (btnId - 49);
                     break;
                 }
             }

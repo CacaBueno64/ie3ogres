@@ -1,22 +1,42 @@
 // clang-format off
-#include "ov131_alpha_filter.hpp"
+#include "unk_02099F44.hpp"
 
 #include <cstddef>                  // for NULL
 #include <deque>                    // for std::deque
 
 #include <nitro/mi/memory.h>        // for MI_CpuFill, MIi_CpuCopy16
 #include <nitro/std/string.h>       // for STD_GetStringLength
-#include <nitro/types.h>            // for BOOL, u8, u16, u32, s32
+#include <nitro/types.h>            // for BOOL, FALSE, TRUE, u8, u16
 
 #include "CLogicThink.hpp"          // for CLogicThink, SLogicThink_7EC, gLogicThink
 #include "cnvdat.h"                 // for st_team_info, st_team_info_read
 // clang-format on
 
-/* 0x0213C994 */
-s32 FUN_ov131_0213c994(void *self, const char *name)
+struct SUnk0209C220
 {
-#pragma unused(self)
+    u8 pad0[106];
+    u16 unitCount;
+};
 
+struct STeamInfoReadEx
+{
+    st_team_info_read tir;
+    u8 pad[364 - sizeof(st_team_info_read)];
+};
+
+extern u8 unk_020A108A[];
+extern u8 unk_020A0DB0[];
+extern u8 unk_020A0EF8[];
+extern SUnk0209C220 unk_0209C220;
+
+extern "C" BOOL FUN_0207039c(CLogicThink *self, int teamIdx, STeamInfoReadEx *outInfo);
+extern "C" int FUN_0204bc4c(CLogicThink *self, u16 unitNo);
+extern "C" BOOL FUN_020509d8(void *list, int unitId);
+extern "C" BOOL FUN_020508fc(void *list, int unitId);
+extern "C" BOOL FUN_02050bdc(void *list, int unitId);
+
+int UnkClass_02099F44::FUN_ov131_0213c994(const char *name)
+{
     if (name == NULL || STD_GetStringLength(name) < 2) {
         return 0;
     }
@@ -224,11 +244,8 @@ s32 FUN_ov131_0213c994(void *self, const char *name)
 }
 
 #pragma opt_rotateloops off
-/* 0x0213D864 */
-s32 FUN_ov131_0213d864(void *self, s32 category, std::deque<SAlphaListEntry> *outList, BOOL forward)
+int UnkClass_02099F44::FUN_ov131_0213d864(int category, std::deque<SAlphaListEntry> *outList, BOOL forward)
 {
-#pragma unused(self)
-
     STeamInfoReadEx teamRead;
     if (!FUN_0207039c(&gLogicThink, 1, &teamRead)) {
         return 0;
@@ -246,7 +263,7 @@ s32 FUN_ov131_0213d864(void *self, s32 category, std::deque<SAlphaListEntry> *ou
     while (outList->size() == 0) {
         SLogicThink_7EC *unit = gLogicThink.unk7EC;
 
-        for (s32 i = 0; i < unk_0209C220.unitCount; i++, unit++) {
+        for (int i = 0; i < unk_0209C220.unitCount; i++, unit++) {
             if (unit->unitNo == 0) {
                 continue;
             }
@@ -254,7 +271,7 @@ s32 FUN_ov131_0213d864(void *self, s32 category, std::deque<SAlphaListEntry> *ou
             if (hidden || unit->scoutType != 1) {
                 continue;
             }
-            if (FUN_ov131_0213c994(unk_02099F44, unit->unk0) != category) {
+            if (unk_02099F44->FUN_ov131_0213c994(unit->unk0) != category) {
                 continue;
             }
 
@@ -264,7 +281,7 @@ s32 FUN_ov131_0213d864(void *self, s32 category, std::deque<SAlphaListEntry> *ou
             entry.unk2 = unit->unk28;
             entry.flags = 0;
 
-            s32 unitId = FUN_0204bc4c(&gLogicThink, unit->unitNo);
+            int unitId = FUN_0204bc4c(&gLogicThink, unit->unitNo);
             if (FUN_020509d8(unk_020A108A, unitId)) {
                 entry.flags |= 1;
             }
